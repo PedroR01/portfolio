@@ -4,6 +4,7 @@ import TestimonialsSection from "@/components/sections/Testimonials-Section";
 import ScrollProgressBar from "@/components/effects/Scroll-Progress-Bar";
 import ExperienceProjectTransition from "@/components/effects/Experience-Project-Transition";
 import HeroSection from "@/components/sections/Hero-Section";
+import AboutSection from "@/components/sections/About-Section";
 import Footer from "@/components/ui/Footer";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
       <ScrollProgressBar />
       <Navbar />
       <HeroSection />
+      <AboutSection />
       <ExperienceProjectTransition />
       {/* <TestimonialsSection /> */}
       <ContactSection />

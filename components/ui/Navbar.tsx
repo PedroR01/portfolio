@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const navItems = [
   { label: "Inicio", id: "hero" },
+  { label: "Sobre mí", id: "about" },
   { label: "Experiencia", id: "experience" },
   { label: "Proyectos", id: "projects" },
   // { label: "Testimonios", id: "testimonials" },
@@ -21,7 +22,7 @@ export default function Navbar() {
 
   // Encargado de observar la navegación de la sección activa.
   useEffect(() => {
-    const observedIds = ["hero", "experience", "projects", "contact"];
+    const observedIds = ["hero", "about", "experience", "projects", "contact"];
     const sections = observedIds
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
