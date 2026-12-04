@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import Waves from "@/components/effects/Waves";
 import ProjectCard from "./project-system/Project-Card";
@@ -10,8 +9,6 @@ import ProjectDetail from "./project-system/Project-Detail";
 import projectsData from "@/data/projects.json";
 import type { Project } from "@/interfaces/Projects-Interface";
 import type { MouseEvent } from "react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 type Category = "all" | "software" | "game";
 

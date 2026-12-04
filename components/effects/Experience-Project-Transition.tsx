@@ -1,13 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import { gsap } from "@/lib/gsap";
 import ExperienceSection from "../sections/Experience-Section";
 import ProjectsSection from "../sections/Projects-Section";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function ExperienceProjectTransition() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -27,6 +24,8 @@ export default function ExperienceProjectTransition() {
 
         const tl = gsap.timeline({
           scrollTrigger: {
+            // La Navbar usa este id (ScrollTrigger.getById) para saltar con precisión a Experiencia/Proyectos.
+            id: "exp-project-transition",
             trigger: containerRef.current,
             start: "top top",
             end: "+=1500",

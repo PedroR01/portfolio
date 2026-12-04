@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap } from "gsap";
+import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import type { ProjectCardProps } from "@/interfaces/Projects-Interface";
 import ProjectPreview from "./Project-Preview";

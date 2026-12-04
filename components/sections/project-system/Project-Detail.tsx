@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { gsap } from "@/lib/gsap";
 import { createPortal } from "react-dom";
-import { gsap } from "gsap";
 import { X, ArrowUpRight } from "lucide-react";
 import type { ProjectDetailProps } from "@/interfaces/Projects-Interface";
 import ProjectPreview from "./Project-Preview";

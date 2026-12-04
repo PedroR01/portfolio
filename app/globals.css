@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Excluye la configuración de agentes del escaneo de clases de Tailwind:
+   su Markdown menciona utilidades (p. ej. `aspect-video`) que no deben generar CSS. */
+@source not "../.claude";
+@source not "../.agents";
+@source not "../.cursor";
 
 @theme inline {
   --color-accent-background: var(--accent-background);
@@ -20,40 +21,41 @@
   --font-archivo: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --accent-background: oklch(50.8% 0.118 165.612);
-    --accent-foreground: oklch(76.52% 0.16221 163.779);
-    --accent-hover: oklch(59.6% 0.145 163.225);
-    --accent-btn: oklch(59.6% 0.145 163.225);
-    --accent-btn-hover: oklch(55.07% 0.12211 161.168);
-    --accent-btn-active: oklch(51.186% 0.11358 161.248);
-    --paragraph: oklch(70.5% 0.015 286.067);
-    --title: oklch(96.416% 0.00011 271.152);
+:root {
+  /* El sitio es solo oscuro: los tokens se definen siempre, sin depender de
+     prefers-color-scheme (antes quedaban sin definir en sistemas en modo claro). */
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent-background: oklch(50.8% 0.118 165.612);
+  --accent-foreground: oklch(76.52% 0.16221 163.779);
+  --accent-hover: oklch(59.6% 0.145 163.225);
+  --accent-btn: oklch(59.6% 0.145 163.225);
+  --accent-btn-hover: oklch(55.07% 0.12211 161.168);
+  --accent-btn-active: oklch(51.186% 0.11358 161.248);
+  --paragraph: oklch(70.5% 0.015 286.067);
+  --title: oklch(96.416% 0.00011 271.152);
 
-    /* Capas de profundidad (z-index semántico) */
-    --z-bg: 0;
-    --z-waves: 1;
-    --z-spotlight: 2;
-    --z-decor: 3;
-    --z-content: 10;
+  /* Capas de profundidad (z-index semántico) */
+  --z-bg: 0;
+  --z-waves: 1;
+  --z-spotlight: 2;
+  --z-decor: 3;
+  --z-content: 10;
 
-    /* Spotlight: “vidrio” muy leve sobre el fondo */
-    --spotlight-size: min(300px, 70vw);
-    --spotlight-inner: color-mix(
-      in oklch,
-      var(--accent-foreground) 18%,
-      transparent
-    );
-    --spotlight-mid: color-mix(
-      in oklch,
-      var(--accent-foreground) 8%,
-      transparent
-    );
-    --spotlight-outer: transparent;
-  }
+  /* Spotlight: “vidrio” muy leve sobre el fondo */
+  --spotlight-size: min(300px, 70vw);
+  --spotlight-inner: color-mix(
+    in oklch,
+    var(--accent-foreground) 18%,
+    transparent
+  );
+  --spotlight-mid: color-mix(
+    in oklch,
+    var(--accent-foreground) 8%,
+    transparent
+  );
+  --spotlight-outer: transparent;
 }
 
 /* No montar CursorSpotlight en dispositivos con preferencia */
@@ -81,7 +83,9 @@ html {
   scroll-behavior: smooth;
 }
 
-/* TODO: No estan funcionando las clases custom-btn y button-interaction-feedback. No se aplica el estilo*/
+/* custom-btn y button-interaction-feedback: compilan bien; no se veían porque los tokens de color
+   solo existían en modo oscuro del sistema (ya corregido en :root). Hoy ningún componente las usa:
+   los botones repiten estas utilidades inline. */
 
 .custom-btn {
   @apply px-6 py-3 rounded-lg bg-accent-btn font-archivo font-normal border-accent-foreground border-2 shadow-[0_5px_50px_-2px_rgba(11,210,150,0.2)];

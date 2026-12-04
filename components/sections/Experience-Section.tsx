@@ -1,13 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import ExperienceInfo from "../ui/Experience-Info";
 import experienceData from "@/data/experiences.json";
 import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function ExperienceSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
