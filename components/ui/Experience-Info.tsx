@@ -30,6 +30,7 @@ export default function ExperienceInfo({
                 <a
                   href={value}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="text-paragraph hover:underline hover:text-accent-foreground active:text-accent-foreground transition-colors duration-200"
                 >
                   {key.charAt(0).toUpperCase() + key.slice(1)}

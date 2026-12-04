@@ -27,24 +27,17 @@ export type SendEmailOptions = {
     subject: string;
     html: string;
     text?: string;
+    replyTo?: string;
 };
 
-export async function testEmail() {
-    try {
-        await transporter.verify();
-        console.log("Server is ready to take our messages");
-    } catch (err) {
-        console.error("Verification failed", err);
-    }
-}
-
 export async function sendEmail(options: SendEmailOptions) {
-    const { to, subject, html, text } = options;
+    const { to, subject, html, text, replyTo } = options;
 
     try {
         const info = await transporter.sendMail({
             from: process.env.EMAIL_FROM,
             to,
+            replyTo,
             subject,
             text,
             html,
