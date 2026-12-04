@@ -1,0 +1,10 @@
+---
+description: Contexto del proyecto — remite a AGENTS.md (fuente de verdad compartida por todos los agentes)
+alwaysApply: true
+---
+
+Lee y sigue `AGENTS.md` en la raíz del repositorio: stack, estructura, convenciones, comandos de verificación y deuda técnica conocida.
+
+- Reglas por área (léelas al tocar esas rutas): `.claude/rules/gsap-animations.md`, `.claude/rules/project-media.md`, `.claude/rules/api-security.md`, `.claude/rules/content-data.md`.
+- Para análisis, arquitectura o enseñanza usa como guía `.agents/skills/project-mentor/SKILL.md`; para implementar una tarea definida, `.agents/rules/coding-agent.md`.
+- No dupliques aquí contenido de `AGENTS.md`: si algo cambia, se actualiza allí.

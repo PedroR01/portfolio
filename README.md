@@ -1,34 +1,45 @@
-Cursor Rules (.cursor/rules/\*.mdc)
+# Portfolio de Pedro Robinet
 
-Regla 1: core-interaction.mdc — Tu filosofía de interacción (siempre activa)
-Este es el archivo más importante. Define CÓMO quieres que la IA interactúe contigo. Al estar siempre activo, eliminas la necesidad de repetir estas instrucciones en cada chat.
+Landing page personal (portfolio/CV) con animaciones de scroll, galería de proyectos y formulario de contacto. Es el punto de partida de un ecosistema de proyectos y herramientas propias.
 
-Regla 2: project-stack.mdc — Contexto técnico del proyecto (siempre activa)
-Esta regla le ahorra a la IA tener que "descubrir" tu stack en cada conversación. Sin ella, la IA gasta tokens explorando package.json, tsconfig.json, la estructura de carpetas, etc.
+## Stack
 
-Regla 3: react-gsap-patterns.mdc — Patrones técnicos específicos (solo en .tsx)
+Next.js 16 (App Router) · React 19 · TypeScript 6 · Tailwind CSS 4 · GSAP 3 + ScrollTrigger · nodemailer · pnpm
 
-.cursorignore
-Cada archivo indexado puede ser incluido como contexto, consumiendo tokens. .cursorignore funciona exactamente como .gitignore pero para la indexación de Cursor. Los archivos ignorados no se incluyen en el índice semántico, lo que reduce el contexto que la IA necesita procesar.
+## Desarrollo
 
-Hábitos de uso eficiente
-Estos no son archivos, sino prácticas que te ahorrarán tokens significativamente:
+Requisitos: Node.js 24 o superior y pnpm.
 
-1. Usa Ask mode vs Agent mode estratégicamente
-   Ask mode (donde estás ahora): Para preguntas conceptuales, entender código, planificar. Consume menos porque la IA no ejecuta herramientas.
-   Agent mode: Para implementar cambios concretos. Consume más porque la IA lee/escribe archivos.
-   Regla práctica: Pregunta primero en Ask, implementa después en Agent.
+```bash
+pnpm install
+pnpm dev         # http://localhost:3000
+pnpm lint
+pnpm typecheck
+pnpm build
+```
 
-2. Conversaciones cortas y enfocadas
-   Cada mensaje en una conversación larga re-envía TODO el historial previo. Cuando cambies de tema o tarea, inicia un chat nuevo. Piensa en cada conversación como una "unidad de trabajo" enfocada.
+El formulario de contacto (`POST /api/send`) necesita estas variables en `.env.local`:
 
-3. Sé específico en tus prompts
-   En lugar de: "Mejora el hero section" (la IA debe explorar, adivinar, proponer muchas cosas)
+| Variable                 | Uso                                        |
+| ------------------------ | ------------------------------------------ |
+| `SMTP_HOST`, `SMTP_PORT` | Servidor SMTP (puerto 465 usa TLS directo) |
+| `SMTP_USER`, `SMTP_PASS` | Credenciales SMTP                          |
+| `EMAIL_FROM`             | Remitente de los mensajes                  |
+| `EMAIL_TO`               | Destinatario de los mensajes               |
 
-Mejor: "En Hero-Section.tsx, la animación de entrada del título con GSAP hace un fade-in. Quiero que además haga un slide-up de 30px. Explícame cómo funciona la propiedad y de GSAP antes de implementar."
+## Contenido
 
-4. Referencia archivos con @
-   Cuando mencionas @components/sections/Hero-Section.tsx en tu prompt, Cursor adjunta ese archivo directamente en lugar de que la IA lo busque. Esto ahorra las herramientas de búsqueda/lectura.
+Proyectos, experiencia y textos de "Sobre mí" se editan en `data/` (`projects.json`, `experiences.json`, `about.ts`). Las imágenes y videos de cada proyecto van en `public/img/projects/<category>/<slug>/`.
 
-5. Modelos según la tarea
-   Cursor permite elegir el modelo. Para tareas simples (renombrar, ajustes de estilo), un modelo más rápido/barato es suficiente. Reserva modelos más potentes para arquitectura o problemas complejos.
+## Trabajo con agentes de IA
+
+El repositorio está preparado para trabajar con agentes:
+
+- [`AGENTS.md`](AGENTS.md): contexto compartido (stack, estructura, convenciones, deuda conocida). Lo leen Claude Code (vía `CLAUDE.md`), Codex, Cursor y otros.
+- [`CLAUDE.md`](CLAUDE.md) y [`.claude/`](.claude/): configuración de Claude Code (permisos, reglas por área, skills `project-mentor`, `coding-agent` y `stack-maintenance`, subagente `coding-agent`).
+- [`.agents/`](.agents/): las mismas skills para otros agentes.
+- [`.cursor/rules/project.mdc`](.cursor/rules/project.mdc): remite a `AGENTS.md`.
+
+## Licencia
+
+[MIT](LICENSE)

@@ -1,27 +1,30 @@
-# Dependencias
+# Dependencias y builds
 node_modules/
-
-# Build output
 .next/
 out/
 build/
+.vercel/
 
-# Archivos de entorno
+# Entorno (secretos)
 .env*
 
 # Archivos generados
 *.tsbuildinfo
 next-env.d.ts
+pnpm-lock.yaml
 
 # Logs
 *.log
-.cursor/debug-*.log
 
-# Assets binarios (la IA no puede leerlos)
-public/fonts/**/*.woff2
-public/fonts/**/*.woff
-public/fonts/**/*.ttf
-public/img/*.svg
+# Binarios y media (no aportan contexto al índice)
+public/fonts/
+public/img/
+*.mp4
+*.webp
+*.png
+*.ico
+*.woff2
 
-# Configuración que rara vez cambia
-.vercel/
+# Estado local de Claude Code
+.claude/worktrees/
+.claude/settings.local.json
